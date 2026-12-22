@@ -32,9 +32,9 @@ window.addEventListener('hashchange', updateNavigation);
 window.addEventListener('pageshow', updateNavigation);
 window.addEventListener('resize', updateNavigation);
 
+const isChinese = document.documentElement.lang === 'zh-CN';
 const copy = document.querySelector('.copy');
 if (navigator.clipboard?.writeText) {
-  const isChinese = document.documentElement.lang === 'zh-CN';
   const initialLabel = copy.textContent;
   let reset;
   copy.hidden = false;
@@ -49,5 +49,30 @@ if (navigator.clipboard?.writeText) {
     }
     clearTimeout(reset);
     reset = setTimeout(() => { copy.textContent = initialLabel; }, 2400);
+  });
+}
+
+// The thumbnail links still open the original files without dialog support.
+const viewer = document.querySelector('.figure-viewer');
+if (viewer?.showModal) {
+  const heading = viewer.querySelector('#figure-heading');
+  const original = viewer.querySelector('a');
+  const image = new Image();
+  for (const link of document.querySelectorAll('.figure-link')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const venue = link.closest('.publication').querySelector('.venue strong').textContent;
+      heading.textContent = `${venue} · ${isChinese ? '图 1' : 'Figure 1'}`;
+      original.href = link.href;
+      image.alt = link.querySelector('img').alt;
+      image.src = link.href;
+      viewer.append(image);
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
   });
 }
