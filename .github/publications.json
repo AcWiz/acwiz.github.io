@@ -1,0 +1,75 @@
+{
+  "orcid": "0009-0004-0987-6209",
+  "papers": {
+    "10.1145/3770855.3818857": {
+      "date": "2026-08-08",
+      "venue": "KDD",
+      "title": "Semi-supervised Source Detection in Astronomical Images: New Benchmark and Strong Baseline",
+      "authors": [
+        "Longhan Feng",
+        "Zihuang Cao",
+        "Ali Luo",
+        "Yuanhao Guo",
+        "Shuilian Yao",
+        "Yixin Guo",
+        "Qi Jia",
+        "Yu Liu"
+      ],
+      "pages": "10901–10912",
+      "figure": {
+        "file": "assets/nova-fig1.webp",
+        "width": 1640,
+        "height": 794,
+        "alt": "LAMOST imaging and three challenges for astronomical source detection: high source density, point spread and low signal-to-noise ratio.",
+        "alt_zh": "LAMOST 成像与天文源检测的三个难点：源密度高、点扩散效应和信噪比低。"
+      },
+      "arxiv": "2606.09219",
+      "code": "https://github.com/AcWiz/NovaTeacher"
+    },
+    "10.1145/3746027.3755152": {
+      "date": "2025-10-27",
+      "venue": "ACM MM",
+      "title": "Physics-Guided Sonar Image Fine-grained Recognition under Scarce Annotations",
+      "authors": [
+        "Chengzhou Li",
+        "Xiaokang Liu",
+        "Qi Jia",
+        "Jinyuan Liu",
+        "Zhiying Jiang",
+        "Longhan Feng",
+        "Yu Liu",
+        "Zhongxuan Luo",
+        "Xin Fan"
+      ],
+      "pages": "1356–1365",
+      "figure": {
+        "file": "assets/pgts-fig1.webp",
+        "width": 1640,
+        "height": 1613,
+        "alt": "Sources of noise in sonar images and a comparison of PGTS and CMAF accuracy with 1% to 10% labeled data.",
+        "alt_zh": "声呐图像中的噪声来源，以及标注比例在 1% 至 10% 时 PGTS 与 CMAF 的识别准确率对比。"
+      }
+    },
+    "10.1145/3664647.3680957": {
+      "date": "2024-10-28",
+      "venue": "ACM MM",
+      "title": "Two Teachers Are Better Than One: Semi-supervised Elliptical Object Detection by Dual-Teacher Collaborative Guidance",
+      "authors": [
+        "Yu Liu",
+        "Longhan Feng",
+        "Qi Jia",
+        "Zezheng Liu",
+        "Zi-Huang Cao"
+      ],
+      "pages": "6355–6363",
+      "figure": {
+        "file": "assets/dtcg-fig1.webp",
+        "width": 1640,
+        "height": 831,
+        "alt": "Eyeglass frames with reference ellipses in blue and predictions from five-parameter, six-parameter and dual-teacher methods in red.",
+        "alt_zh": "眼镜框上的椭圆检测结果，蓝色为真实标注，红色为五参数、六参数及双教师方法的预测。"
+      },
+      "code": "https://github.com/AcWiz/DTCG"
+    }
+  }
+}

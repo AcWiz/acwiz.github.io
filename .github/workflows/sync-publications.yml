@@ -1,0 +1,51 @@
+name: Sync publications
+
+on:
+  schedule:
+    # The first day of every month, 09:17 in China (UTC+8).
+    - cron: '17 1 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: sync-publications
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Check ORCID, Crossref and first figures
+        run: python3 .github/sync_publications.py
+
+      - name: Save the catalog and both language versions together
+        run: |
+          git add -- .github/publications.json index.html zh.html assets/
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync publications from ORCID and Crossref'
+            git push origin HEAD:main
+          fi
+
+      # A push with GITHUB_TOKEN does not trigger branch-based Pages publishing.
+      - name: Publish the updated site if the current commit is missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          route="repos/$GITHUB_REPOSITORY/pages/builds"
+          head=$(git rev-parse HEAD)
+          current=$(gh api "$route/latest" --jq '.commit + " " + .status')
+          if [[ "$current" != "$head built" && "$current" != "$head building" ]]; then
+            gh api --method POST "$route" --silent
+          fi
